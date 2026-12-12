@@ -1,18 +1,17 @@
 import { useEffect, useState } from "react";
 import { FaBars, FaTimes } from "react-icons/fa";
 
+const navLinks = [
+  "home",
+  "skills",
+  "projects",
+  "contact",
+];
+
 function Navbar() {
 
   const [menuOpen, setMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState("home");
-
-  const navLinks = [
-    "home",
-    "about",
-    "skills",
-    "projects",
-    "contact",
-  ];
 
   useEffect(() => {
 

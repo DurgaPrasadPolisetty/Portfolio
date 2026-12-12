@@ -98,24 +98,21 @@ function Hero() {
           >
 
             <h2 className="text-5xl md:text-6xl xl:text-7xl font-bold text-slate-700 leading-[1]">
-              Full Stack
+              MERN Stack
               <br />
               Developer.
             </h2>
 
             <p className="text-slate-500 leading-9 text-xl max-w-xl">
-
-              Passionate about building intelligent
-              applications, responsive web experiences,
-              and scalable full-stack solutions with
-              modern technologies.
-
+              Final-year CSE student and MERN stack developer
+              building intelligent applications, responsive web
+              experiences, and scalable solutions.
             </p>
 
             <div className="flex flex-col sm:flex-row gap-5 justify-center lg:justify-start">
 
               <a
-                href="/Polisetty DurgaPrasad.pdf"
+                href="/Polisetty Durga Prasad.pdf"
                 target="_blank"
                 rel="noopener noreferrer"
               >

@@ -15,6 +15,8 @@ import {
   SiTailwindcss,
   SiMysql,
   SiCplusplus,
+  SiFastapi,
+  SiMongodb,
 } from "react-icons/si";
 
 import {
@@ -41,6 +43,16 @@ const skills = [
   {
     name: "Node JS",
     icon: <FaNodeJs />,
+  },
+
+  {
+    name: "FastAPI",
+    icon: <SiFastapi />,
+  },
+
+  {
+    name: "MongoDB",
+    icon: <SiMongodb />,
   },
 
   {

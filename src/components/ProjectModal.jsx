@@ -63,16 +63,41 @@ function ProjectModal({ project, isOpen, onClose }) {
 
             {/* IMAGE */}
 
-            <img
-              src={project.image}
-              alt={project.title}
-              className="
+            {project.image ? (
+              <img
+                src={project.image}
+                alt={project.title}
+                className="
+                  w-full
+                  h-[250px]
+                  md:h-[400px]
+                  object-cover
+                "
+              />
+            ) : (
+              <div className="
                 w-full
                 h-[250px]
                 md:h-[400px]
-                object-cover
-              "
-            />
+                bg-gradient-to-br
+                from-slate-800
+                via-slate-700
+                to-orange-400
+                flex
+                flex-col
+                items-center
+                justify-center
+                text-white
+                gap-4
+              ">
+                <span className="text-5xl md:text-7xl font-bold">SmartBusAI</span>
+                {project.status && (
+                  <span className="bg-white/15 border border-white/30 px-5 py-2 rounded-full">
+                    {project.status}
+                  </span>
+                )}
+              </div>
+            )}
 
             {/* CONTENT */}
 
@@ -136,66 +161,60 @@ function ProjectModal({ project, isOpen, onClose }) {
 
               <div className="flex flex-wrap gap-5">
 
-                <a
-                  href={project.github}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-
-                  <button
-                    className="
-                      flex
-                      items-center
-                      gap-2
-                      bg-orange-400
-                      hover:bg-orange-500
-                      transition
-                      px-6
-                      py-3
-                      rounded-lg
-                      text-white
-                      font-medium
-                    "
+                {project.github && (
+                  <a
+                    href={project.github}
+                    target="_blank"
+                    rel="noopener noreferrer"
                   >
+                    <button
+                      className="
+                        flex
+                        items-center
+                        gap-2
+                        bg-orange-400
+                        hover:bg-orange-500
+                        transition
+                        px-6
+                        py-3
+                        rounded-lg
+                        text-white
+                        font-medium
+                      "
+                    >
+                      <FaGithub />
+                      GitHub
+                    </button>
+                  </a>
+                )}
 
-                    <FaGithub />
-
-                    GitHub
-
-                  </button>
-
-                </a>
-
-                <a
-                  href={project.demo}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-
-                  <button
-                    className="
-                      flex
-                      items-center
-                      gap-2
-                      border
-                      border-slate-300
-                      hover:border-orange-400
-                      transition
-                      px-6
-                      py-3
-                      rounded-lg
-                      text-slate-700
-                      font-medium
-                    "
+                {project.demo && (
+                  <a
+                    href={project.demo}
+                    target="_blank"
+                    rel="noopener noreferrer"
                   >
-
-                    <HiOutlineExternalLink />
-
-                    Live Demo
-
-                  </button>
-
-                </a>
+                    <button
+                      className="
+                        flex
+                        items-center
+                        gap-2
+                        border
+                        border-slate-300
+                        hover:border-orange-400
+                        transition
+                        px-6
+                        py-3
+                        rounded-lg
+                        text-slate-700
+                        font-medium
+                      "
+                    >
+                      <HiOutlineExternalLink />
+                      Live Demo
+                    </button>
+                  </a>
+                )}
 
               </div>
 

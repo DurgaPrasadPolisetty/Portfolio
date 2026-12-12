@@ -8,6 +8,7 @@ import nxtwatch from "../assets/nxtwatch.png";
 import cropreccomendation from "../assets/cropreccomendation.png";
 import jobbyapp from "../assets/jobbyapp.png";
 import energy from "../assets/energy.png";
+import stock from "../assets/stock.png";
 
 import {
   fadeInUp,
@@ -15,6 +16,32 @@ import {
 } from "../utils/animations";
 
 const projects = [
+  {
+    title: "SmartBusAI",
+
+    description:
+      "In-progress multi-agent reinforcement learning system for reducing bus bunching using Delhi GTFS data.",
+
+    fullDescription:
+      "An independent research project addressing bus bunching on a single route with a multi-agent deep reinforcement learning system. Each of approximately five buses is controlled through a MAPPO agent using centralised training and decentralised execution. The system combines coordinated holding, limited stop-skipping, and safe speed advice while training under synthetic GPS noise and dropout. A PettingZoo simulator with synthetic passenger demand, stochastic travel times, and 15–20 GTFS stops feeds a FastAPI and Streamlit decision-support interface with Plotly visualizations and a Folium map. Evaluation compares no control, schedule-based holding, headway-based holding, and Wang and Sun’s 2020 multi-agent method using headway irregularity, passenger waiting time, in-vehicle delay, and skipped-stop share.",
+
+    image: null,
+
+    technologies: [
+      "Python",
+      "PyTorch",
+      "MAPPO",
+      "PettingZoo",
+      "GTFS",
+      "FastAPI",
+      "Streamlit",
+      "Plotly",
+      "Folium",
+      "SQLite",
+    ],
+
+    status: "In Progress",
+  },
   {
     title: "Wildfire Prediction System",
 
@@ -121,19 +148,19 @@ const projects = [
     title: "Energy Insights",
 
     description:
-      "Full-stack energy analytics platform with ML forecasting.",
+      "Full-stack energy analytics platform that processes 2M+ readings and predicts household consumption.",
 
     fullDescription:
-      "Full-stack energy analytics platform that predicts and visualizes household electricity consumption using Machine Learning models, featuring real-time weather integration, anomaly detection, 7-day forecasting, and electricity bill estimation across all Indian states.",
+      "Built a full-stack energy analytics platform that converts 2M+ minute-level readings from the UCI Household Power Consumption dataset into 34,000+ hourly records using rolling averages, lag features, and calendar features. Trained and compared Random Forest, Linear Regression, and LSTM models, then deployed the best-performing Random Forest through a FastAPI backend. The React dashboard includes 15+ analytics endpoints, live weather integration, anomaly detection, forecasting, CO2 estimates, and slab-based bill estimation across 15+ Indian states.",
 
     image: energy,
 
     technologies: [
-      "Machine Learning",
-      "React",
-      "Node JS",
-      "Forecasting",
-      "Analytics",
+      "Python",
+      "FastAPI",
+      "React JS",
+      "Scikit-learn",
+      "Recharts",
     ],
 
     github:
@@ -141,6 +168,28 @@ const projects = [
 
     demo:
       "https://github.com/DurgaPrasadPolisetty/MiniProject_DS_AIML-B_2026_Energy_Insights",
+  },
+  {
+    title: "Stock Sim",
+
+    description:
+      "AI-assisted stock trading platform with secure authentication and portfolio analytics.",
+
+    fullDescription:
+      "Built a full-stack stock trading platform using React, Node.js, Express.js, and MySQL, with JWT-based authentication and secure session handling. Implemented portfolio tracking, trade execution, wallet management, and transaction history, along with RESTful APIs for dashboard, analytics, watchlist, and leaderboard modules. Integrated Google Gemini API for AI-driven trading insights and simulated dynamic price updates for real-time market behavior.",
+    image: stock,
+    technologies:[
+      "React",
+      "Node JS",
+      "Express",
+      "Tailwind CSS",
+      "My SQL",
+      "Rest APIs"
+    ],
+
+    github:
+      "https://github.com/DurgaPrasadPolisetty/stock-market-app",
+
   },
 ];
 
@@ -237,19 +286,42 @@ function Projects() {
               {/* IMAGE */}
 
               <div className="overflow-hidden">
-
-                <img
-                  src={project.image}
-                  alt={project.title}
-                  className="
+                {project.image ? (
+                  <img
+                    src={project.image}
+                    alt={project.title}
+                    className="
+                      w-full
+                      h-[240px]
+                      object-cover
+                      group-hover:scale-105
+                      transition-transform
+                      duration-500
+                    "
+                  />
+                ) : (
+                  <div className="
                     w-full
                     h-[240px]
-                    object-cover
-                    group-hover:scale-105
-                    transition-transform
-                    duration-500
-                  "
-                />
+                    bg-gradient-to-br
+                    from-slate-800
+                    via-slate-700
+                    to-orange-400
+                    flex
+                    flex-col
+                    items-center
+                    justify-center
+                    text-white
+                    gap-3
+                  ">
+                    <span className="text-5xl font-bold">SBAI</span>
+                    {project.status && (
+                      <span className="bg-white/15 border border-white/30 px-4 py-1 rounded-full text-sm">
+                        {project.status}
+                      </span>
+                    )}
+                  </div>
+                )}
 
               </div>
 
